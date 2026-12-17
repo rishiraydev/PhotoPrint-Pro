@@ -1,6 +1,16 @@
-# PhotoPrint Pro
+<p align="center">
+  <img src="assets/logo.png" width="84" alt="PhotoPrint Pro Logo" />
+</p>
 
-PhotoPrint Pro is an offline Windows desktop application for photo preparation, automatic sheet layout, and accurate physical-size printing. It is built in Python using PySide6, Pillow, OpenCV, NumPy, ReportLab, and SQLite, and is designed for daily use in photo studios, cyber cafes, and print shops where speed, predictable output size, and natural skin tones matter.
+<h1 align="center">PhotoPrint Pro</h1>
+
+<p align="center">
+  Offline Windows desktop application for photo preparation, automatic sheet layout, and accurate physical-size printing.
+</p>
+
+---
+
+PhotoPrint Pro is built in Python using PySide6, Pillow, OpenCV, NumPy, ReportLab, and SQLite, and is designed for daily use in photo studios, cyber cafes, and print shops where speed, predictable output size, and natural skin tones matter.
 
 ---
 
