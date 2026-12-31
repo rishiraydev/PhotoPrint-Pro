@@ -19,5 +19,6 @@ PhotoPrint Pro stores only non-personal application preferences (theme, last sel
 The application accesses local image files only when explicitly selected or dropped by the user, and communicates with locally installed Windows printers via standard Windows Print Spooler APIs when the user initiates printing.
 
 ## 5. Contact
-For privacy questions or support, please open an issue at:  
-https://github.com/rishiraydev/PhotoPrint-Pro/issues
+For privacy questions or support, please contact:
+- **Email:** rishiray.info@gmail.com
+- **GitHub Issues:** https://github.com/rishiraydev/PhotoPrint-Pro/issues
