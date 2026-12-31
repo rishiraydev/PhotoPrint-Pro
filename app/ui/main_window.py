@@ -56,6 +56,7 @@ from app.core.smart_auto import (
 )
 from app.core.workers import BackgroundTask
 from app.ui.advanced_dialog import AdvancedSettingsDialog
+from app.ui.bg_remover_dialog import BgRemoverDialog
 from app.ui.center_preview import CenterPreviewPanel, pil_to_qpixmap
 from app.ui.crop_dialog import CropDialog
 from app.ui.left_panel import LeftPanel
@@ -235,6 +236,10 @@ class MainWindow(QMainWindow):
         sub_lbl = QLabel("Add Photo  •  Select Size  •  Print Now")
         sub_lbl.setObjectName("mutedLabel")
 
+        self.btn_bg_remover = QPushButton("Image Background Remover")
+        self.btn_bg_remover.setObjectName("softBlueBtn")
+        self.btn_bg_remover.setToolTip("Open independent AI Background Remover & Photo Editor")
+
         self.btn_undo = QPushButton("Undo")
         self.btn_redo = QPushButton("Redo")
         self.btn_advanced = QPushButton("Advanced Settings...")
@@ -244,6 +249,8 @@ class MainWindow(QMainWindow):
         lay.addWidget(logo_lbl)
         lay.addWidget(title_lbl)
         lay.addWidget(sub_lbl)
+        lay.addStretch(1)
+        lay.addWidget(self.btn_bg_remover)
         lay.addStretch(1)
         lay.addWidget(self.btn_undo)
         lay.addWidget(self.btn_redo)
@@ -297,6 +304,7 @@ class MainWindow(QMainWindow):
         self._apply_theme("dark" if self._theme == "light" else "light")
 
     def _connect_signals(self) -> None:
+        self.btn_bg_remover.clicked.connect(self._open_bg_remover)
         self.btn_undo.clicked.connect(self._undo)
         self.btn_redo.clicked.connect(self._redo)
         self.btn_advanced.clicked.connect(lambda: self._open_advanced_dialog(0))
@@ -620,6 +628,16 @@ class MainWindow(QMainWindow):
     # ---- Advanced Settings, Print & PDF ----
     def _get_active_calibration(self) -> Optional[CalibrationProfile]:
         return self.db.get_calibration(self.selected_printer or "Default", self.selected_paper_type)
+
+    def _open_bg_remover(self) -> None:
+        dlg = BgRemoverDialog(
+            is_dark=(self._theme == "dark"),
+            dashboard_photo_size_mm=(self.config.photo_width_mm, self.config.photo_height_mm),
+            dashboard_preset_name=self.config.photo_preset_name,
+            parent=self,
+        )
+        if dlg.exec() == BgRemoverDialog.DialogCode.Accepted and dlg.imported_file_path:
+            self.load_files([dlg.imported_file_path])
 
     def _open_advanced_dialog(self, tab_idx: int = 0) -> None:
         self._printers = list_system_printers()

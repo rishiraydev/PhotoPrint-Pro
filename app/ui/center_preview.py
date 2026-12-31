@@ -183,11 +183,6 @@ class SheetCanvas(QWidget):
                 painter.drawLine(QPointF(rx + rw, ry + rh), QPointF(rx + rw + ml, ry + rh))
                 painter.drawLine(QPointF(rx + rw, ry + rh), QPointF(rx + rw, ry + rh + ml))
 
-            # Subtle selection outline ONLY in preview (never in actual print or PDF)
-            if pl.photo_id == self.selected_photo_id and len(self.photo_pixmaps) > 1:
-                painter.setPen(QPen(QColor("#2563EB"), 1.2))
-                painter.drawRect(target)
-
     def wheelEvent(self, event) -> None:
         delta = event.angleDelta().y()
         if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
